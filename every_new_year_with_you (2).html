@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090817">
+<title>Every New Year, With You ❤️</title>
+<style>
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; min-height: 100vh; color: #fff7fb;
+    font-family: Georgia, "Times New Roman", serif;
+    background: radial-gradient(ellipse at 50% 0%, #382044 0%, #17132d 38%, #090817 78%);
+    overflow-x: hidden;
+  }
+  .stars, .stars:before, .stars:after {
+    position: fixed; inset: 0; pointer-events: none; content: "";
+    background-image:
+      radial-gradient(2px 2px at 12% 18%, #fff 50%, transparent 60%),
+      radial-gradient(1px 1px at 28% 72%, #ffe1ef 50%, transparent 60%),
+      radial-gradient(2px 2px at 76% 21%, #fff 50%, transparent 60%),
+      radial-gradient(1px 1px at 88% 64%, #fff 50%, transparent 60%),
+      radial-gradient(1px 1px at 54% 43%, #ffd8e9 50%, transparent 60%),
+      radial-gradient(2px 2px at 43% 9%, #fff 50%, transparent 60%);
+    background-size: 330px 260px; opacity: .7; animation: twinkle 5s ease-in-out infinite alternate;
+  }
+  .stars:before { opacity: .45; transform: translate(80px, 40px); animation-delay: -2s; }
+  .stars:after { opacity: .35; transform: translate(-45px, 90px); animation-delay: -3s; }
+  @keyframes twinkle { from { opacity: .25; } to { opacity: .9; } }
+  main { width: min(900px, 100%); margin: auto; padding: 48px 20px 70px; position: relative; z-index: 1; text-align: center; }
+  .eyebrow { color: #f5b9d1; letter-spacing: .28em; text-transform: uppercase; font: 11px Arial, sans-serif; }
+  h1 { font-size: clamp(2.6rem, 9vw, 5.7rem); line-height: 1.02; font-weight: normal; margin: 20px 0 12px; text-shadow: 0 0 32px #e58ab866; }
+  .subtitle { color: #e8cbd9; font-size: clamp(1rem, 3vw, 1.25rem); font-style: italic; }
+  .heart { color: #ff91b9; display: inline-block; animation: pulse 1.5s infinite; }
+  @keyframes pulse { 50% { transform: scale(1.2); text-shadow: 0 0 25px #ff5b9b; } }
+  .fireworks {
+    margin: 32px auto 22px; min-height: 180px; padding: 18px 4px;
+    color: #ffd6e7; font: clamp(9px, 2.5vw, 15px)/1.2 ui-monospace, monospace;
+    white-space: pre; text-shadow: 0 0 12px #ff80b5, 0 0 25px #a88bff;
+    overflow: hidden;
+  }
+  .count-wrap { margin: 24px auto 34px; padding: 22px 14px; max-width: 650px; border: 1px solid #e8a9c744; border-radius: 22px; background: #ffffff09; box-shadow: 0 12px 50px #0005, inset 0 0 35px #e88bb00b; }
+  .count-label { color: #e8b9cf; font: 11px Arial,sans-serif; letter-spacing: .22em; text-transform: uppercase; }
+  #countdown { margin: 14px 0 5px; font: clamp(2rem, 8vw, 4rem) Arial,sans-serif; font-weight: 200; letter-spacing: .04em; font-variant-numeric: tabular-nums; }
+  #countdown small { font-size: .28em; color: #d7b6c7; letter-spacing: .08em; }
+  #dateLine { color: #cbb4c5; font: 12px Arial,sans-serif; }
+  .letter { text-align: left; margin: 42px auto 0; max-width: 720px; padding: clamp(22px, 5vw, 45px); border: 1px solid #e8b3cc38; border-radius: 22px; background: linear-gradient(145deg, #ffffff0d, #ffffff04); box-shadow: 0 20px 60px #0004; }
+  .letter h2 { text-align: center; font-size: clamp(1.7rem, 5vw, 2.5rem); font-weight: normal; color: #ffd2e4; margin: 0 0 25px; }
+  .letter p { color: #f1dce7; font-size: clamp(1.05rem, 2.7vw, 1.2rem); line-height: 1.9; margin: 0 0 18px; }
+  .signoff { text-align: center; margin-top: 30px !important; color: #ffb6d0 !important; font-style: italic; }
+  .footer { margin-top: 42px; color: #bda5b8; font: 11px Arial,sans-serif; letter-spacing: .12em; }
+  .sparkle { color: #ffb6d0; }
+  #midnightMoment {
+    display: none; position: fixed; inset: 0; z-index: 5; padding: 24px;
+    background: radial-gradient(ellipse at center, #55244dF2, #090817F7 72%);
+    align-items: center; justify-content: center; text-align: center;
+  }
+  #midnightMoment.show { display: flex; animation: appear 1.2s ease both; }
+  .midnight-card { max-width: 700px; }
+  .midnight-card h2 { font-size: clamp(2.8rem, 11vw, 6rem); font-weight: normal; color: #ffe0ed; margin: 0 0 16px; text-shadow: 0 0 35px #ff72b5; }
+  .midnight-card p { color: #f7d8e7; font-size: clamp(1.1rem, 3.5vw, 1.5rem); line-height: 1.7; }
+  .midnight-fireworks { white-space: pre; font: clamp(11px, 3vw, 18px)/1.25 ui-monospace, monospace; color: #ffd5e7; text-shadow: 0 0 15px #ff70b3, 0 0 30px #a88bff; margin: 20px 0; }
+  #closeMoment { border: 1px solid #f4b4d0; color: #fff; background: #ffffff12; border-radius: 30px; padding: 12px 22px; font: 14px Arial,sans-serif; cursor: pointer; }
+  @keyframes appear { from { opacity: 0; } to { opacity: 1; } }
+  .celebrating { animation: celebrationGlow 1.8s ease-in-out infinite alternate; }
+  @keyframes celebrationGlow { from { filter: brightness(1); } to { filter: brightness(1.35); } }
+  @media (prefers-reduced-motion: reduce) { *, *:before, *:after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; } }
+</style>
+</head>
+<body>
+<div class="stars"></div>
+<main>
+  <div class="eyebrow">A little wish for us</div>
+  <h1>Every New Year,<br>With You <span class="heart">♥</span></h1>
+  <div class="subtitle">To my favourite person, and every tomorrow after this one.</div>
+
+  <pre class="fireworks" id="fireworks" aria-label="Animated ASCII fireworks">
+          .  *  .             .  ✦  .
+      *      .       *    .        *
+           .       .       .
+      .        *       .        *
+  </pre>
+
+  <section class="count-wrap">
+    <div class="count-label">Until a brand new year begins</div>
+    <div id="countdown">-- : -- : -- : --</div>
+    <div id="dateLine">Counting down to midnight</div>
+  </section>
+
+  <article class="letter">
+    <h2>My New Year's wish for you</h2>
+    <p>My love,</p>
+    <p>As this year comes to an end, I keep thinking about how lucky I am to have you in my life. Out of all the people in this world, somehow I get to know you, care about you, laugh with you, and make memories with you. And honestly, that's a pretty beautiful thing.</p>
+    <p>I don't need every day to be perfect. I don't need a year without problems, difficult moments, misunderstandings, or tears. I just want us to keep choosing each other through all of it. I want the silly conversations, the random laughs, the little updates about our days, the quiet moments, the unexpected adventures, and even the ordinary days that become special simply because you're in them.</p>
+    <p>When the clock reaches midnight and everyone is celebrating a new beginning, I hope you remember how much you mean to me. I hope the coming year brings you happiness, peace, confidence, and all the beautiful things your heart has been wishing for. I want to be there to celebrate your wins, comfort you on the hard days, remind you how wonderful you are, and cheer for you even when you don't see your own strength.</p>
+    <p>And there's something I wish for more than anything: I want every year to finish with you. I want to reach the end of one year and look back at all we've been through, grateful that we made it together. Then I want to hold your hand as another year begins, knowing that whatever comes next, we get another chance to make memories side by side.</p>
+    <p>I want more Decembers with you, more midnight wishes, more countdowns, more laughter at things that aren't even funny, more photographs we'll look back on, and more moments where I realise that my favourite place is simply wherever you are. I don't know what the future has planned for us, but I know what I hope for: that it keeps making room for you and me.</p>
+    <p>If I could make one wish as the year changes, it wouldn't be for a perfect life. It would be for a thousand little chances to love you better, understand you more, and make you feel appreciated. I hope we grow, learn, dream, and experience so much together. And when another year comes to its final seconds, I hope I get to say the same thing all over again: I'm so glad it was you.</p>
+    <p>Thank you for being you. Thank you for the happiness you bring into my life, for the memories we've made, and for all the ones I still dream of making with you. Whatever the new year brings, I hope you never doubt that you are deeply special to me.</p>
+    <p class="signoff">Here's to this year, the next one, and every year after that.<br>My favourite beginning and my favourite ending will always be you. <span class="sparkle">♥</span></p>
+  </article>
+  <div class="footer">MADE WITH LOVE · FOR YOU · ALWAYS</div>
+</main>
+<div id="midnightMoment" role="dialog" aria-modal="true" aria-labelledby="midnightTitle">
+  <div class="midnight-card">
+    <div class="eyebrow">A brand new chapter begins</div>
+    <h2 id="midnightTitle">HAPPY NEW YEAR! ♥</h2>
+    <div class="midnight-fireworks" id="bigFireworks">✦  *  .   ✧   *   .  ✦</div>
+    <p>It's a new year… and my wish is still the same: <strong>more moments, more memories, and every new beginning with you.</strong></p>
+    <p>Here's to us, my love. I want to keep choosing you, year after year. ❤️</p>
+    <button id="closeMoment">Keep our little moment going ✨</button>
+  </div>
+</div>
+<script>
+const fireworkFrames = [
+`             .  *  .                 .  ✦  .
+       *       .       *       .          *
+          .       .       .       .
+     .        *       .        *       .
+                 .  |  .
+              \\   |   /
+           ———   ✦   ———
+              /   |   \\
+                 '  '`,
+`       ✧                 .                 ✧
+            .       *          .
+       *        \\  |  /     *       .
+          .   ———  ✦  ———
+       .       /  |  \\          *
+                 . ' .
+     ✦                         ✦`,
+`   *       .        ✧        .        *
+        .       \\   |   /        .
+     ✧       ———  ✹  ———       ✧
+        .       /   |   \\    .
+   .          *       .          *
+             .    ♥    .`,
+`          .       *        .       ✦
+      ✧        .       .         *
+          *    \\  |  /     .
+        ———     ✺     ———
+          .    /  |  \\       ✧
+     *          .       *         .`
+];
+let frame = 0;
+const fireworks = document.getElementById('fireworks');
+setInterval(() => { fireworks.textContent = fireworkFrames[frame++ % fireworkFrames.length]; }, 650);
+
+const countdown = document.getElementById('countdown');
+const dateLine = document.getElementById('dateLine');
+let midnightShown = false;
+function celebrateMidnight() {
+  if (midnightShown) return;
+  midnightShown = true;
+  countdown.textContent = "HAPPY NEW YEAR ♥";
+  dateLine.textContent = "A new chapter begins — together in hope.";
+  document.getElementById('midnightMoment').classList.add('show');
+  document.body.classList.add('celebrating');
+  document.title = "HAPPY NEW YEAR ❤️";
+  // A short celebratory vibration on phones that support it.
+  if (navigator.vibrate) navigator.vibrate([180, 90, 180, 90, 350]);
+  const big = document.getElementById('bigFireworks');
+  const finale = [
+    "✦   *   .   ✧   *   .   ✦\n     \   |   /     \ | /\n   ———  ✹  ———  ✺  ———\n     /   |   \     / | \\\n*   .   ✧   ♥   ✧   .   *",
+    "  *     ✧       *       ✦\n      .  \ | /   .\n   ✺ ——— ♥ ——— ✹\n      .  / | \\   *\n✦    *     .      ✧    *",
+    "✧   .   *   ♥   *   .   ✧\n  \  |  /     \ | /\n ——— ✹ ——— ——— ✺ ———\n  /  |  \\     / | \\\n*   .   ✦   .   ✧   .   *"
+  ];
+  let i = 0;
+  big.textContent = finale[0];
+  setInterval(() => { big.textContent = finale[i++ % finale.length]; }, 550);
+}
+document.getElementById('closeMoment').addEventListener('click', () => {
+  document.getElementById('midnightMoment').classList.remove('show');
+  document.body.classList.remove('celebrating');
+});
+function updateCountdown() {
+  const now = new Date();
+  const target = new Date(now.getFullYear() + 1, 0, 1, 0, 0, 0);
+  const diff = target - now;
+  if (diff <= 0) {
+    celebrateMidnight();
+    return;
+  }
+  const days = Math.floor(diff / 86400000);
+  const hours = Math.floor(diff / 3600000) % 24;
+  const minutes = Math.floor(diff / 60000) % 60;
+  const seconds = Math.floor(diff / 1000) % 60;
+  countdown.innerHTML = `${days}<small> DAYS</small> ${String(hours).padStart(2,'0')}<small> HRS</small> ${String(minutes).padStart(2,'0')}<small> MIN</small> ${String(seconds).padStart(2,'0')}<small> SEC</small>`;
+  dateLine.textContent = `Counting down to January 1, ${target.getFullYear()} · your local time`;
+}
+updateCountdown();
+setInterval(updateCountdown, 1000);
+</script>
+</body>
+</html>
